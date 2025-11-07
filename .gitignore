@@ -1,0 +1,27 @@
+# Ignore compiled class files
+*.class
+
+# Ignore IntelliJ IDEA files and folders
+.idea/
+*.iml
+
+# Ignore Eclipse / VS Code settings if any
+.vscode/
+.settings/
+
+# Ignore competitive programming helper files
+.cph/
+*.cph
+
+# Ignore lib and autocp (auto compile) folders
+lib/
+.autocp/
+
+# Ignore build or output directories
+out/
+bin/
+build/
+
+# Ignore system-specific files
+.DS_Store
+Thumbs.db
