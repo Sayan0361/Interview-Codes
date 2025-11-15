@@ -1,6 +1,46 @@
 import java.util.Scanner;
 
 public class MergeSort {
+    public static void conquer(int arr[], int low, int mid, int high){
+        int n1 = mid - low + 1;
+        int n2 = high - (mid + 1) + 1;
+        int L[] = new int[n1];
+        int R[] = new int[n2];
+
+        for (int i = 0; i < n1; i++) {
+            L[i] = arr[low + i];
+        }
+
+        for (int i = 0; i < n2; i++) {
+            R[i] = arr[mid + 1 + i];
+        }
+
+        int i = 0, j = 0, k = low;
+        while(i < n1 && j < n2) {
+            if(L[i] < R[j]) {
+                arr[k++] = L[i++];
+            }
+            else {
+                arr[k++] = R[j++];
+            }
+        }
+
+        while(i < n1){
+            arr[k++] = L[i++];
+        }
+
+        while(j < n2){
+            arr[k++] = R[j++];
+        }
+    }
+    public static void divide(int arr[], int low , int high){
+        if(low < high){
+            int mid = (high + low)/2;
+            divide(arr, low, mid);
+            divide(arr, mid + 1, high);
+            conquer(arr, low, mid, high);
+        }
+    }
     public static void main(String[] args) {
         try(Scanner sc = new Scanner(System.in)){
             int n = sc.nextInt();
@@ -9,15 +49,7 @@ public class MergeSort {
                 arr[i] = sc.nextInt();
             }
 
-            for (int i = 1; i < n; i++) {
-                int curr = arr[i];
-                int j = i - 1;
-                while(j >= 0 && curr < arr[j]){
-                    arr[j + 1] = arr[j];
-                    j--;
-                }
-                arr[j + 1] = curr;
-            }
+            divide(arr, 0, arr.length - 1);
 
             for(int a: arr) {
                 System.out.print(a + " ");
