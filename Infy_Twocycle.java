@@ -1,4 +1,3 @@
-
 /*
 Problem Statement:
 You are given a permutation P of the integers from 1 to N.
@@ -43,7 +42,7 @@ Output :
 
 */
 import java.util.Scanner;
-public class Twocycle {
+public class Infy_Twocycle {
     private static  int countFixedPoints(int n , int p[]){
         int fixedPoints = 0;
         for (int i = 1; i <= n; i++) {
